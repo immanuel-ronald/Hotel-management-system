@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="logo">
+                <h1>🏨 HMS</h1>
+                <p>Hotel Management</p>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#dashboard" class="nav-link active" onclick="showDashboard()">📊 Dashboard</a></li>
+                <li><a href="#guests" class="nav-link" onclick="showGuests()">👥 Guests</a></li>
+                <li><a href="#rooms" class="nav-link" onclick="showRooms()">🛏️ Rooms</a></li>
+                <li><a href="#bookings" class="nav-link" onclick="showBookings()">📅 Bookings</a></li>
+                <li><a href="#payments" class="nav-link" onclick="showPayments()">💳 Payments</a></li>
+                <li><a href="#reports" class="nav-link" onclick="showReports()">📈 Reports</a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <h2 id="pageTitle">Dashboard</h2>
+                <div class="header-right">
+                    <span id="currentTime"></span>
+                </div>
+            </header>
+
+            <!-- Dashboard Section -->
+            <section id="dashboardSection" class="section active">
+                <div class="dashboard-grid">
+                    <div class="stat-card">
+                        <h3>Total Rooms</h3>
+                        <p id="totalRooms" class="stat-number">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Occupied Rooms</h3>
+                        <p id="occupiedRooms" class="stat-number">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Available Rooms</h3>
+                        <p id="availableRooms" class="stat-number">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Occupancy Rate</h3>
+                        <p id="occupancyRate" class="stat-number">0%</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Total Revenue</h3>
+                        <p id="totalRevenue" class="stat-number">$0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Total Bookings</h3>
+                        <p id="totalBookings" class="stat-number">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Total Guests</h3>
+                        <p id="totalGuests" class="stat-number">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Avg Booking Value</h3>
+                        <p id="avgBookingValue" class="stat-number">$0</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Guests Section -->
+            <section id="guestsSection" class="section">
+                <div class="section-header">
+                    <h2>Guest Management</h2>
+                    <button class="btn btn-primary" onclick="toggleGuestForm()">+ Add Guest</button>
+                </div>
+
+                <div id="guestForm" class="form-container hidden">
+                    <h3>Add New Guest</h3>
+                    <form onsubmit="addGuest(event)">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>First Name *</label>
+                                <input type="text" id="firstName" placeholder="First Name" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Last Name *</label>
+                                <input type="text" id="lastName" placeholder="Last Name" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Email *</label>
+                                <input type="email" id="email" placeholder="Email" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Phone</label>
+                                <input type="tel" id="phone" placeholder="Phone Number">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>City</label>
+                                <input type="text" id="city" placeholder="City">
+                            </div>
+                            <div class="form-group">
+                                <label>Country</label>
+                                <input type="text" id="country" placeholder="Country">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Address</label>
+                            <textarea id="address" placeholder="Address"></textarea>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>ID Type</label>
+                                <input type="text" id="identificationType" placeholder="e.g., Passport">
+                            </div>
+                            <div class="form-group">
+                                <label>ID Number</label>
+                                <input type="text" id="identificationNumber" placeholder="Identification Number">
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-success">Add Guest</button>
+                            <button type="button" class="btn btn-secondary" onclick="toggleGuestForm()">Cancel</button>
+                        </div>
+                    </form>
+                    <p id="guestMessage" class="message"></p>
+                </div>
+
+                <div class="table-container">
+                    <table id="guestTable" class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>City</th>
+                                <th>Country</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td colspan="7" class="text-center">Loading guests...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Rooms Section -->
+            <section id="roomsSection" class="section">
+                <div class="section-header">
+                    <h2>Room Management</h2>
+                    <button class="btn btn-primary" onclick="toggleRoomForm()">+ Add Room</button>
+                </div>
+
+                <div id="roomForm" class="form-container hidden">
+                    <h3>Add New Room</h3>
+                    <form onsubmit="addRoom(event)">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Room Number *</label>
+                                <input type="text" id="roomNumber" placeholder="e.g., 101" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Room Type *</label>
+                                <select id="roomTypeId" required>
+                                    <option value="">Select Room Type</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Floor Number</label>
+                            <input type="number" id="floorNumber" placeholder="Floor Number">
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-success">Add Room</button>
+                            <button type="button" class="btn btn-secondary" onclick="toggleRoomForm()">Cancel</button>
+                        </div>
+                    </form>
+                    <p id="roomMessage" class="message"></p>
+                </div>
+
+                <div class="table-container">
+                    <table id="roomTable" class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Room #</th>
+                                <th>Type</th>
+                                <th>Floor</th>
+                                <th>Price/Night</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td colspan="7" class="text-center">Loading rooms...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Bookings Section -->
+            <section id="bookingsSection" class="section">
+                <div class="section-header">
+                    <h2>Booking Management</h2>
+                    <button class="btn btn-primary" onclick="toggleBookingForm()">+ New Booking</button>
+                </div>
+
+                <div id="bookingForm" class="form-container hidden">
+                    <h3>Create New Booking</h3>
+                    <form onsubmit="addBooking(event)">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Guest *</label>
+                                <select id="bookingGuestId" required>
+                                    <option value="">Select Guest</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Room *</label>
+                                <select id="bookingRoomId" required>
+                                    <option value="">Select Room</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Check-in Date *</label>
+                                <input type="date" id="bookingCheckIn" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Check-out Date *</label>
+                                <input type="date" id="bookingCheckOut" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Number of Guests</label>
+                            <input type="number" id="bookingNumGuests" min="1" value="1">
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-success">Create Booking</button>
+                            <button type="button" class="btn btn-secondary" onclick="toggleBookingForm()">Cancel</button>
+                        </div>
+                    </form>
+                    <p id="bookingMessage" class="message"></p>
+                </div>
+
+                <div class="table-container">
+                    <table id="bookingTable" class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Guest Name</th>
+                                <th>Room #</th>
+                                <th>Check-in</th>
+                                <th>Check-out</th>
+                                <th>Total Price</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td colspan="8" class="text-center">Loading bookings...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Payments Section -->
+            <section id="paymentsSection" class="section">
+                <div class="section-header">
+                    <h2>Payment Management</h2>
+                    <button class="btn btn-primary" onclick="togglePaymentForm()">+ Record Payment</button>
+                </div>
+
+                <div id="paymentForm" class="form-container hidden">
+                    <h3>Record Payment</h3>
+                    <form onsubmit="addPayment(event)">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Booking ID *</label>
+                                <input type="number" id="paymentBookingId" placeholder="Booking ID" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Amount *</label>
+                                <input type="number" id="paymentAmount" placeholder="Amount" step="0.01" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Payment Method *</label>
+                            <select id="paymentMethod" required>
+                                <option value="">Select Payment Method</option>
+                                <option value="Credit Card">Credit Card</option>
+                                <option value="Debit Card">Debit Card</option>
+                                <option value="Cash">Cash</option>
+                                <option value="Bank Transfer">Bank Transfer</option>
+                                <option value="Check">Check</option>
+                            </select>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-success">Record Payment</button>
+                            <button type="button" class="btn btn-secondary" onclick="togglePaymentForm()">Cancel</button>
+                        </div>
+                    </form>
+                    <p id="paymentMessage" class="message"></p>
+                </div>
+
+                <div class="table-container">
+                    <table id="paymentTable" class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Payment ID</th>
+                                <th>Booking ID</th>
+                                <th>Amount</th>
+                                <th>Method</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td colspan="6" class="text-center">Loading payments...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Reports Section -->
+            <section id="reportsSection" class="section">
+                <h2>Reports & Analytics</h2>
+                <div class="reports-container">
+                    <div class="report-card">
+                        <h3>Room Occupancy</h3>
+                        <div class="report-content">
+                            <p><strong>Total Rooms:</strong> <span id="reportTotalRooms">0</span></p>
+                            <p><strong>Occupied:</strong> <span id="reportOccupied">0</span></p>
+                            <p><strong>Available:</strong> <span id="reportAvailable">0</span></p>
+                            <p><strong>Occupancy Rate:</strong> <span id="reportOccupancyRate">0%</span></p>
+                        </div>
+                    </div>
+                    <div class="report-card">
+                        <h3>Revenue Report</h3>
+                        <div class="report-content">
+                            <p><strong>Total Revenue:</strong> $<span id="reportTotalRevenue">0</span></p>
+                            <p><strong>Total Bookings:</strong> <span id="reportTotalBookings">0</span></p>
+                            <p><strong>Average Booking Value:</strong> $<span id="reportAvgValue">0</span></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
